@@ -3,13 +3,23 @@ import ProjectCard from '../components/ProjectCard'
 import Project1 from '../assets/P1CoffeeWeb.png';
 import Project2 from '../assets/P2Travel.png';
 import Project3 from '../assets/P3Food.png'; 
+import Project4 from '../assets/P4QuickMart.png';
 
 const Projects = () => {
   return (
-    <section className="mt-8 mb-10 scroll-mt-16 md:scroll-mt-24 md:mb-40 " id="projects">
-      <h1 className="text-2xl md:text-4xl font-medium text-center mb-4 md:mb-12">My Work</h1>
-      <div className='grid gap-y-6 md:grid-cols-3 place-items-center md:gap-y-20 md:place-items-center'>
+    <section className="mt-8 mb-10 scroll-mt-16 md:scroll-mt-24 md:mb-30 " id="projects">
+      <h1 className="text-2xl md:text-4xl font-semibold text-center mb-4 md:mb-8">My Work</h1>
+      <div className='flex flex-col gap-y-6 md:flex-row md:flex-wrap md:justify-content md:gap-y-8'>
           
+          <ProjectCard 
+          title = "QuickMart E-Commerce" 
+          image={Project4} className="md:w-110 md:h-75 object-cover"
+          description="A feature-rich e-commerce platform for a fictional grocery store, offering a seamless shopping experience with real-time quantity controls. Designed to provide an intuitive and responsive user interface for online grocery shopping."
+          role="Frontend Developer."
+          tech="React, Tailwind CSS"
+          outcome="Implemented dynamic state management for cart functionality, created reusable components, and optimized user interactions for a smooth shopping experience."
+          linkToWeb="https://quickmartwebsite.netlify.app/"
+          />
            <ProjectCard
              title = "Coffee Shop Website" 
              image={Project1} alt="Coffee Shop Website"
@@ -39,6 +49,7 @@ const Projects = () => {
             tech="React, Tailwind CSS"
             outcome="Built reusable components, implemented efficient array filtering logic and dynamic UI updates based on user input."
             />
+            
       </div>
     </section>
 

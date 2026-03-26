@@ -12,7 +12,7 @@ import netlifyIcon from "../assets/netlify.webp";
 
 const Skills = () => {
   return (
-    <section id="skills" className="mt-7 m-4 scroll-mt-24 md:mt-30 md:ml-20 md:mr-20 md:mb-40">
+    <section id="skills" className="mt-7 m-4 scroll-mt-24 md:mt-30 md:ml-20 md:mr-20 md:mb-30">
         <h1 className="text-2xl mb-2 md:text-4xl font-semibold md:font-bold text-center md:mb-8 ">My Technical Expertise</h1>
         <p className="mb-3 md:mb-15 text-wrap md:text-lg/8 md:tracking-wide text-center">As an aspiring web developer, I utilize a modern and efficient technology stack to build robust and engaging user experiences.My core focus is on delivering highly performant, responsive, and maintainable code bases.</p>
     

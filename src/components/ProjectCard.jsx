@@ -11,13 +11,13 @@ const ProjectCard = ({title, image, description, role, tech, outcome, linkToWeb}
         onMouseLeave={() => setHovered(false)}
         >
           <div className='card-inner'>
-        <p className="md:text-lg text-center">{title}</p>
-        {!hovered && (
-          <div className='card-front'>
+            <p className="md:text-lg text-center">{title}</p>
+            {!hovered && (
+            <div className='card-front'>
             <img className="w-full h-70 mt-2 md:w-110 md:h-75 md:mt-5 p-2" src={image} alt={title} />
           </div>
         )} 
-        
+       
       {hovered && (
         <div className="card-back absolute md:inset-0 bg-white md:p-4 flex flex-col justify-center items-center text-center ">
           <h2 className="md:text-xl font-bold mb-2">{title}</h2>
