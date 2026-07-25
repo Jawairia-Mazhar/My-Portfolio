@@ -15,8 +15,8 @@ const SkillCard = ({ name, logo, color }) => {
 
   return (
     <div
-      className={`w-20 h-23 md:w-35 md:h-38 md:p-5 rounded-md cursor-pointer border border-transparent hover:shadow-xl hover:scale-105 transition duration-300 ${classes}`}>
-      <img src={logo} className="w-14 h-14 md:w-25 md:h-25 mx-auto mb-2" alt={name} />
+      className={`w-15 h-18 md:w-25 md:h-28 md:p-5 rounded-md cursor-pointer border border-transparent hover:shadow-xl hover:scale-105 transition duration-300 ${classes}`}>
+      <img src={logo} className="w-10 h-10 md:w-15 md:h-15 mx-auto mb-2" alt={name} />
       <span className={`text-sm block text-center ${classes.split(" ")[1]}`}>{name}</span>
     </div>
   )
