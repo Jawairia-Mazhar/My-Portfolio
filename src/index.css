@@ -3,6 +3,11 @@
 
 :root {
   color-scheme: light;
+  --text: #071722;
+  --background: #f3f8fc;
+  --primary: #3fa3d5;
+  --secondary: #8c82e3;
+  --accent: #7a5dda;
 }
 
 html,
@@ -10,7 +15,7 @@ body,
 #root {
   min-height: 100%;
   margin: 0;
-  background-color: #f7f4ea;
+  background-color: var(--background);
 }
 
 @layer base {
