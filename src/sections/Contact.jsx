@@ -29,7 +29,7 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-16 md:py-28 px-4 md:px-10 lg:px-20 max-w-7xl mx-auto scroll-mt-20">
+    <section id="contact" className="py-16 md:py-28 px-4 md:px-10 lg:px-20 max-w-7xl mx-auto">
       {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
