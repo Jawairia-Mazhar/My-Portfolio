@@ -52,6 +52,15 @@ body,
   transform: rotateY(180deg);
 }
 
+.project-demo-link {
+  position: relative !important;
+  z-index: 9999 !important;
+  pointer-events: auto !important;
+  display: inline-flex !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
 .navlink:hover {
   border-bottom: 2px solid #A6A6A6;
 }
