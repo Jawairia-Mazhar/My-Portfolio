@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ExternalLink, Sparkles, LayoutGrid, Layers, X } from 'lucide-react';
 
 // Import project images
-import Project1 from '../assets/P1CoffeeWeb.png';
+import Project1 from '../assets/P1Shoply.png';
 import Project2 from '../assets/Project2.png';
 import Project3 from '../assets/Project3.png'; 
 import Project4 from '../assets/P4QuickMart.png';
