@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ExternalLink, Sparkles, LayoutGrid, Layers, X } from 'lucide-react';
 
@@ -17,7 +17,7 @@ const projects = [
     description:
       'A full e-commerce capstone project with cart management, wishlist, a slide-out cart drawer, and search/filter/sort — built with the Next.js App Router and DummyJSON as the product API.',
     image: Project1,
-    link: 'https://shoply.netlify.app',
+    link: 'https://shoply-peach.vercel.app/',
     // Bottom-most card: Tilted left & pushed slightly upward to peek out top-left
     rotation: -8,
     xOffset: -28,
@@ -70,6 +70,14 @@ const projects = [
 const ProjectCard = () => {
   const [isExpanded, setIsExpanded] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth < 640);
+    check();
+    window.addEventListener('resize', check);
+    return () => window.removeEventListener('resize', check);
+  }, []);
 
   return (
     <div className="relative w-full bg-slate-950 text-white rounded-3xl p-6 md:p-12 shadow-2xl border border-slate-800 my-8 overflow-hidden transition-all duration-500">
@@ -115,7 +123,7 @@ const ProjectCard = () => {
           className={
             isExpanded
               ? 'grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 w-full max-w-5xl my-4'
-              : 'relative w-[320px] sm:w-[380px]  h-[400px] cursor-pointer'
+              : `relative ${isMobile ? 'w-full max-w-xs h-[520px]' : 'w-[320px] sm:w-[380px] h-[400px]'} cursor-pointer`
           }
           onClick={() => !isExpanded && setIsExpanded(true)}
           onMouseEnter={() => !isExpanded && setIsHovered(true)}
@@ -123,8 +131,9 @@ const ProjectCard = () => {
         >
           {projects.map((project, index) => {
             // Stack offset calculations when collapsed
-            const hoverSpread = isHovered ? (index - 1.5) * 25 : 0;
-            const hoverRotation = isHovered ? (index - 1.5) * 5 : project.rotation;
+            const mobileFactor = isMobile ? 0.5 : 1;
+            const hoverSpread = isHovered ? (index - 1.5) * 25 * mobileFactor : 0;
+            const hoverRotation = isHovered ? (index - 1.5) * 5 * mobileFactor : project.rotation * mobileFactor;
 
             return (
       // Individual Project Card  
@@ -154,10 +163,10 @@ const ProjectCard = () => {
                   !isExpanded
                     ? {
                         // Smooth dynamic fanning calculation centered around index 1.5
-                        x: project.xOffset + (isHovered ? (index - 1.5) * 35 : 0),
-                        y: project.yOffset + (isHovered ? (index - 1.5) * -4 : 0),
-                        rotate: isHovered ? (index - 1.5) * 8 : project.rotation,
-                        scale: isHovered ? (project.id === 'quickmart' ? 1.04 : 1.01) : 1,
+                        x: project.xOffset * mobileFactor + (isHovered ? (index - 1.5) * 35 * mobileFactor : 0),
+                        y: project.yOffset * mobileFactor + (isHovered ? (index - 1.5) * -4 * mobileFactor : 0),
+                        rotate: isHovered ? (index - 1.5) * 8 * mobileFactor : project.rotation * mobileFactor,
+                        scale: isHovered ? (project.id === 'quickmart' ? 1.03 : 1.01) : 1,
                       }
                     : {
                         x: 0,
